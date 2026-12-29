@@ -51,7 +51,8 @@ function Navbar() {
         className="navbar__logo"
         onClick={() => handleNavClick("home")}
       >
-       Simran Surve
+        <span className="navbar__logo-name">Simran Shubham Surve</span>
+        <span className="navbar__logo-designation">Clinical Psychotherapist & Counsellor</span>
       </div>
       {/* Hamburger Menu Button */}
       <button

@@ -34,6 +34,10 @@
 
 /* ================= LOGO ================= */
 .navbar__logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
   font-family: 'Lora', serif;
   font-size: 1.5rem;
   font-weight: 600;
@@ -45,6 +49,21 @@
 
   transition: all 0.3s ease;
   position: relative;
+}
+
+.navbar__logo-name {
+  line-height: 1.1;
+}
+
+.navbar__logo-designation {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #93c5fd;
+  opacity: 0.95;
+  margin-top: 0.2rem;
 }
 
 .navbar__logo::after {
@@ -175,9 +194,15 @@
   }
 
   .navbar__logo {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: 700;
     flex: 1;
+  }
+
+  .navbar__logo-designation {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+    margin-top: 0.12rem;
   }
 
   .navbar__hamburger {
