@@ -1,104 +1,72 @@
-import "./Navbar.css";
-import { useState, useEffect } from "react";
+import './Navbar.css'
+import { useState, useEffect } from 'react'
+import emblem from '../assets/logo-emblem.webp'
+
+const LINKS = [
+  { id: 'about', label: 'About' },
+  { id: 'services', label: 'Services' },
+  { id: 'contact', label: 'Contact' },
+]
 
 function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [activeLink, setActiveLink] = useState("home");
-
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
-
-  const closeMenu = () => {
-    setIsOpen(false);
-  };
+  const [isOpen, setIsOpen] = useState(false)
+  const [activeLink, setActiveLink] = useState('home')
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-
-      // Detect active section
-      const sections = ["home", "about", "services", "contact"];
-      for (let section of sections) {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= 100 && rect.bottom >= 100) {
-            setActiveLink(section);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const handleNavClick = (sectionId) => {
-    setActiveLink(sectionId);
-    closeMenu();
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
+      // The footer is too short to reach the top, so the page end counts as contact
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+      const current = ['home', 'about', 'services', 'contact'].find((id) => {
+        const rect = document.getElementById(id)?.getBoundingClientRect()
+        return rect && rect.top <= 120 && rect.bottom >= 120
+      })
+      setActiveLink(atEnd ? 'contact' : current)
     }
-  };
+
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  const closeMenu = () => setIsOpen(false)
 
   return (
-    <nav className={`navbar ${scrolled ? "scrolled" : ""}`}>
-      <div
-        className="navbar__logo"
-        onClick={() => handleNavClick("home")}
-      >
-        <span className="navbar__logo-name">Simran Shubham Surve</span>
-        <span className="navbar__logo-designation">Clinical Psychotherapist & Counsellor</span>
-      </div>
-      {/* Hamburger Menu Button */}
+    <header className="navbar">
+      <a href="#home" className="navbar__brand" onClick={closeMenu}>
+        <img src={emblem} alt="" width="320" height="320" />
+        <span>
+          <span className="navbar__name">SIMRAN SURVE</span>
+          <span className="navbar__role">Clinical Psychotherapist &amp; Counsellor</span>
+        </span>
+      </a>
+
       <button
-        className={`navbar__hamburger ${isOpen ? "active" : ""}`}
-        onClick={toggleMenu}
-        aria-label="Toggle menu"
+        type="button"
+        className={`navbar__toggle ${isOpen ? 'navbar__toggle--open' : ''}`}
+        onClick={() => setIsOpen(!isOpen)}
+        aria-label="Menu"
+        aria-expanded={isOpen}
+        aria-controls="site-menu"
       >
         <span></span>
         <span></span>
         <span></span>
       </button>
-      {/* Navigation Links */}
-      <div className={`navbar__links ${isOpen ? "active" : ""}`}>
-        <a 
-          href="#about" 
-          className={`navbar__link ${activeLink === "about" ? "active" : ""}`}
-          onClick={(e) => {
-            e.preventDefault();
-            handleNavClick("about");
-          }}
-        >
-          About
-        </a>
-        <a 
-          href="#services" 
-          className={`navbar__link ${activeLink === "services" ? "active" : ""}`}
-          onClick={(e) => {
-            e.preventDefault();
-            handleNavClick("services");
-          }}
-        >
-          Services
-        </a>
-        <a 
-          href="#contact" 
-          className={`navbar__link ${activeLink === "contact" ? "active" : ""}`}
-          onClick={(e) => {
-            e.preventDefault();
-            handleNavClick("contact");
-          }}
-        >
-          Contact
-        </a>
-      </div>
-    </nav>
-  );
+
+      <nav id="site-menu" className={`navbar__menu ${isOpen ? 'navbar__menu--open' : ''}`}>
+        {LINKS.map(({ id, label }) => (
+          <a
+            key={id}
+            href={`#${id}`}
+            className={`navbar__link ${activeLink === id ? 'navbar__link--active' : ''}`}
+            onClick={closeMenu}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+    </header>
+  )
 }
 
-export default Navbar;
+export default Navbar

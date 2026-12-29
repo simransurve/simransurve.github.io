@@ -1,113 +1,147 @@
 import './About.css'
+import logo from '../assets/logo.webp'
+import anxiety from '../assets/specializations/anxiety.webp'
+import grief from '../assets/specializations/grief.webp'
+import relationships from '../assets/specializations/relationships.webp'
+import growth from '../assets/specializations/growth.webp'
+import trauma from '../assets/specializations/trauma.webp'
+import mindfulness from '../assets/specializations/mindfulness.webp'
+import sessionOnline from '../assets/session-online.webp'
+import sessionClinic from '../assets/session-clinic.webp'
+import howIWork from '../assets/how-i-work.webp'
+import Icon from './Icon'
+
+const SPECIALIZATIONS = [
+  { image: anxiety, title: 'Anxiety & Stress', text: 'Evidence-based techniques for anxiety, panic and chronic stress' },
+  { image: grief, title: 'Depression & Grief', text: 'Compassionate support for emotional challenges' },
+  { image: relationships, title: 'Relationships', text: 'Guidance for relationship and communication issues' },
+  { image: growth, title: 'Career & Growth', text: 'Support for career transitions and personal development' },
+  { image: trauma, title: 'Trauma & PTSD', text: 'Specialized support for trauma recovery and healing from difficult experiences' },
+  { image: mindfulness, title: 'Mindfulness & Wellness', text: 'Sustainable practices for emotional regulation and inner peace' },
+]
+
+const APPROACH = [
+  { icon: 'clipboard', title: 'Evidence-based', text: 'Scientifically proven methods like CBT, DBT and Psychodynamic therapy' },
+  { icon: 'person', title: 'Client-centered', text: 'Your goals and pace guide our work together' },
+  { icon: 'lock', title: 'Confidential & ethical', text: 'Complete confidentiality and professional ethics as the foundation of trust' },
+  { icon: 'heart', title: 'Holistic', text: 'Emotional, mental, social and physical wellbeing, looked at together' },
+  { icon: 'sliders', title: 'Personalized & adaptive', text: 'Therapy shaped around your needs, preferences and pace of change' },
+  { icon: 'sprout', title: 'Built to last', text: 'Resilience and meaningful change that extend far beyond our sessions' },
+]
 
 function About() {
-  const expertise = [
-    { icon: '🧠', title: 'Anxiety & Stress', desc: 'Evidence-based techniques for anxiety, panic, and chronic stress' },
-    { icon: '💔', title: 'Depression & Grief', desc: 'Compassionate support for emotional challenges' },
-    { icon: '🤝', title: 'Relationships', desc: 'Guidance for relationship and communication issues' },
-    { icon: '💼', title: 'Career & Growth', desc: 'Support for career transitions and personal development' },
-    { icon: '💪', title: 'Trauma & PTSD', desc: 'Specialized support for trauma recovery and healing from difficult experiences' },
-    { icon: '🧘', title: 'Mindfulness & Wellness', desc: 'Developing sustainable practices for emotional regulation and inner peace' }
-  ]
-
-  const sessionFormats = [
-    { icon: '💻', title: 'Online Sessions', desc: 'Secure audio/video consultations from the comfort of your home' },
-    { icon: '🏢', title: 'In-Person Sessions', desc: 'Face-to-face therapy in a clinic' }
-  ]
-
   return (
     <section className="about" id="about">
-      {/* Background Aurora */}
-      <div className="about-background">
-        <div className="shape shape-1"></div>
-        <div className="shape shape-2"></div>
-        <div className="shape shape-3"></div>
-      </div>
-
-      <div className="about__wrapper">
-        {/* Header */}
-        <div className="about__header">
-          <span className="about__label">About The Therapist</span>
-          <h2 className="about__title">
-            <span>Simran Shubham Surve</span>
-          </h2>
-          <p className="about__subtitle">
-            Clinical Psychotherapist & Counsellor dedicated to transforming lives through evidence-based care
-          </p>
+      <div className="container">
+        <div className="about__intro">
+          <div className="about__logo">
+            <img
+              src={logo}
+              alt="SIMRAN SURVE logo: a portrait framed by a flower wreath, Clinical Psychotherapist and Counsellor"
+              width="800"
+              height="917"
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <h2 className="heading">
+              Meet <em>SIMRAN SURVE</em>
+            </h2>
+            <p className="about__bio">
+              I am a dedicated Clinical Psychotherapist helping individuals navigate emotional
+              challenges, build resilience and create lasting change. My practice combines
+              evidence-based therapeutic techniques with a deeply compassionate, confidential and
+              non-judgmental approach.
+            </p>
+            <p className="about__bio">
+              Whether you&apos;re struggling with anxiety, relationships, career transitions or
+              personal growth, I&apos;m here to support your journey.
+            </p>
+          </div>
         </div>
 
-        {/* Featured Content - Professional Bio */}
-        <div className="about__featured">
-          <div className="about__featured-content">
-            
-            <p className="about__bio">
-              I am a dedicated Clinical Psychotherapist with <span className="bio-highlight">professional experience</span> helping individuals navigate emotional challenges, build resilience, and create lasting change. My practice combines <span className="bio-highlight">evidence-based therapeutic techniques</span> with a deeply <span className="bio-highlight">compassionate, confidential, and non-judgmental approach</span>. Whether you're struggling with anxiety, relationships, career transitions, or personal growth, I'm here to support your journey.
+        <header className="about__header about__header--areas">
+          <h3 className="heading">
+            Areas of <em>specialization</em>
+          </h3>
+        </header>
+        <ul className="about__areas">
+          {SPECIALIZATIONS.map(({ image, title, text }) => (
+            <li key={title}>
+              <img src={image} alt="" width="1000" height="800" loading="lazy" />
+              <h4>{title}</h4>
+              <p>{text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="about__meet">
+        <div className="container">
+          <header className="about__header">
+            <h3 className="heading">
+              Two ways to <em>meet</em>
+            </h3>
+            <p>Choose whichever feels more comfortable. The care is the same.</p>
+          </header>
+          <div className="about__formats">
+            <article className="about__format">
+              <img
+                src={sessionOnline}
+                alt="A therapist in an armchair taking notes during a video call on a tablet"
+                width="1200"
+                height="960"
+                loading="lazy"
+              />
+              <h4>Online sessions</h4>
+              <p>Secure audio or video consultations from the comfort of your home</p>
+            </article>
+            <article className="about__format">
+              <img
+                src={sessionClinic}
+                alt="A therapist listening to a client, both in armchairs in a cozy room"
+                width="1200"
+                height="960"
+                loading="lazy"
+              />
+              <h4>In-person sessions</h4>
+              <p>Face-to-face therapy at a clinic in Pune</p>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div className="about__approach">
+        <div className="container about__approach-layout">
+          <div className="about__approach-figure">
+            <img
+              src={howIWork}
+              alt="A smiling therapist in a blazer sitting in an armchair with a notebook"
+              width="1050"
+              height="1400"
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <h3 className="heading">
+              How I <em>work</em>
+            </h3>
+            <p className="about__approach-lead">
+              Six principles guide every session, online or in person.
             </p>
-
-            {/* Expertise Grid */}
-            <div className="about__expertise">
-              <h3 className="expertise__title">Areas of Specialization</h3>
-              <div className="expertise__grid">
-                {expertise.map((item, idx) => (
-                  <div key={idx} className="expertise-card">
-                    <div className="expertise-card__icon">{item.icon}</div>
-                    <h4 className="expertise-card__title">{item.title}</h4>
-                    <p className="expertise-card__desc">{item.desc}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Session Formats */}
-            <div className="about__session-formats">
-              <h3 className="session-formats__title">Session Formats Available</h3>
-              <div className="session-formats__grid">
-                {sessionFormats.map((format, idx) => (
-                  <div key={idx} className="session-card">
-                    <div className="session-card__icon">{format.icon}</div>
-                    <h4 className="session-card__title">{format.title}</h4>
-                    <p className="session-card__desc">{format.desc}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Professional Approach */}
-            <div className="about__approach-section">
-              <h3 className="approach__header">My Therapeutic Philosophy</h3>
-              <div className="approach-cards">
-                <div className="approach-card">
-                  <div className="approach-card__num">01</div>
-                  <h4>Evidence-Based</h4>
-                  <p>Using scientifically proven methods like CBT, DBT, and Psychodynamic therapy</p>
+            <dl>
+              {APPROACH.map(({ icon, title, text }) => (
+                <div key={title}>
+                  <dt>
+                    <span className="about__approach-icon">
+                      <Icon name={icon} />
+                    </span>
+                    {title}
+                  </dt>
+                  <dd>{text}</dd>
                 </div>
-                <div className="approach-card">
-                  <div className="approach-card__num">02</div>
-                  <h4>Client-Centered</h4>
-                  <p>Your goals and pace guide our work with personalized therapeutic approaches</p>
-                </div>
-                <div className="approach-card">
-                  <div className="approach-card__num">03</div>
-                  <h4>Confidential & Ethical</h4>
-                  <p>Complete confidentiality and professional ethics as the foundation of trust</p>
-                </div>
-                <div className="approach-card">
-                  <div className="approach-card__num">04</div>
-                  <h4>Holistic Care</h4>
-                  <p>Addressing emotional, mental, social, and physical wellbeing together</p>
-                </div>
-                <div className="approach-card">
-                  <div className="approach-card__num">05</div>
-                  <h4>Personalized & Adaptive</h4>
-                  <p>Therapy tailored to your unique needs, preferences, and individual pace of change</p>
-                </div>
-                <div className="approach-card">
-                  <div className="approach-card__num">06</div>
-                  <h4>Sustainable Growth</h4>
-                  <p>Building lasting resilience and meaningful change that extends far beyond our sessions</p>
-                </div>
-              </div>
-            </div>
+              ))}
+            </dl>
           </div>
         </div>
       </div>
@@ -116,4 +150,3 @@ function About() {
 }
 
 export default About
-
